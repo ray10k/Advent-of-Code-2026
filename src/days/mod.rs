@@ -24,7 +24,7 @@ pub(crate) use day10::Day10;
 pub(crate) use day11::Day11;
 pub(crate) use day12::Day12;
 
-pub(crate) fn get_day(day:u8) -> Option<Box<dyn crate::varia::Day>> {
+pub(crate) fn get_day(day: u8) -> Option<Box<dyn crate::varia::Day>> {
     match day {
         1 => Some(Box::new(Day01::default())),
         2 => Some(Box::new(Day02::default())),
@@ -38,7 +38,6 @@ pub(crate) fn get_day(day:u8) -> Option<Box<dyn crate::varia::Day>> {
         10 => Some(Box::new(Day10::default())),
         11 => Some(Box::new(Day11::default())),
         12 => Some(Box::new(Day12::default())),
-        _ => None
+        _ => None,
     }
-
 }

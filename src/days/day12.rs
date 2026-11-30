@@ -1,15 +1,13 @@
-use crate::varia::{Day,DayInput};
+use crate::varia::{Day, DayInput};
 
-#[derive(Default,Debug)]
-pub(crate) struct Day12{
-    result_1:Option<String>,
-    result_2:Option<String>
+#[derive(Default, Debug)]
+pub(crate) struct Day12 {
+    result_1: Option<String>,
+    result_2: Option<String>,
 }
 
 impl Day for Day12 {
-    fn prepare(&mut self, input:DayInput) {
-
-    }
+    fn prepare(&mut self, input: DayInput) {}
 
     fn star_one(&self) -> Option<&str> {
         self.result_1.as_ref().map(|r| &r[..])
@@ -19,4 +17,3 @@ impl Day for Day12 {
         self.result_2.as_ref().map(|r| &r[..])
     }
 }
-

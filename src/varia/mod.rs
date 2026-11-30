@@ -1,3 +1,3 @@
 mod day;
 
-pub(crate) use day::{Day,DayInput};
+pub(crate) use day::{Day, DayInput};
