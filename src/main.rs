@@ -66,7 +66,7 @@ fn main() {
                 let end_instant = Instant::now();
                 let duration = end_instant - start_instant;
                 println!(
-                    "Day {i} ran in {}:{} seconds.\nFirst result: {}\nSecond result: {}",
+                    "Day {i} ran in {}:{:03} seconds.\nFirst result: {}\nSecond result: {}",
                     duration.as_secs(),
                     duration.as_millis(),
                     current_day.star_one().unwrap_or(" "),
@@ -91,7 +91,7 @@ fn main() {
             let end_instant = Instant::now();
             let duration = end_instant - start_instant;
             println!(
-                "Day {day} ran in {}:{} seconds.\nFirst result: {}\nSecond result: {}",
+                "Day {day} ran in {}:{:03} seconds.\nFirst result: {}\nSecond result: {}",
                 duration.as_secs(),
                 duration.as_millis(),
                 current_day.star_one().unwrap_or(" "),
@@ -128,7 +128,7 @@ fn main() {
             let end_instant = Instant::now();
             let duration = end_instant - start_instant;
             println!(
-                "Test for day {day} ran in {}:{} seconds.",
+                "Test for day {day} ran in {}:{:03} seconds.",
                 duration.as_secs(),
                 duration.as_millis()
             );
