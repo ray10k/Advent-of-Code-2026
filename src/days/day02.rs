@@ -32,12 +32,23 @@ impl WaypointColor {
 
     fn next(self) -> Self {
         match self {
-            WaypointColor::Red => Self::Orange,
-            WaypointColor::Orange => Self::Yellow,
-            WaypointColor::Yellow => Self::Green,
-            WaypointColor::Green => Self::Blue,
-            WaypointColor::Blue => Self::Violet,
-            WaypointColor::Violet => Self::Red,
+            Self::Red => Self::Orange,
+            Self::Orange => Self::Yellow,
+            Self::Yellow => Self::Green,
+            Self::Green => Self::Blue,
+            Self::Blue => Self::Violet,
+            Self::Violet => Self::Red,
+        }
+    }
+
+    fn prev(self) -> Self {
+        match self{
+            Self::Red => Self::Violet,
+            Self::Orange => Self::Red,
+            Self::Yellow => Self::Orange,
+            Self::Green => Self::Yellow,
+            Self::Blue => Self::Green,
+            Self::Violet => Self::Blue
         }
     }
 }
@@ -71,7 +82,8 @@ impl Day for Day02 {
             self.result_1 = Some(format!("{}",route_length(&instructions, is_test)));
         }
         if to_test.1 {
-            todo!("Do star 2 here.");
+            let instructions = rearrange(&instructions, is_test);
+            self.result_2 = Some(format!("{}",route_length(&instructions, is_test)))
         }
     }
 
@@ -115,4 +127,19 @@ fn route_length(route:&Vec<WaypointColor>, verbose:bool) -> usize {
     }
     if verbose {println!("");}
     return distance;
+}
+
+fn rearrange(route:&Vec<WaypointColor>,verbose:bool) -> Vec<WaypointColor> {
+    let mut retval = Vec::with_capacity(route.len());
+    let mut current_color = WaypointColor::Red;
+    for _ in 0..6 {
+        let count = route.iter().filter(|c| c == &&current_color).count();
+        if verbose {println!("Found {count} instances of {current_color:?}");}
+        for _ in 0..count {
+            retval.push(current_color);
+        }
+        current_color = current_color.prev();
+    }
+    if verbose {println!("Rearranged route: {retval:?}");}
+    retval
 }
