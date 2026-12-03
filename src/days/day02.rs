@@ -8,18 +8,18 @@ pub(crate) struct Day02 {
     result_2: Option<String>,
 }
 
-#[derive(Debug,PartialEq, Eq, Copy, Clone)]
+#[derive(Debug, PartialEq, Eq, Copy, Clone)]
 enum WaypointColor {
     Red,
     Orange,
     Yellow,
     Green,
     Blue,
-    Violet
+    Violet,
 }
 
 impl WaypointColor {
-    fn distance(&self, other:&Self) -> usize {
+    fn distance(&self, other: &Self) -> usize {
         let mut step = *self;
         for i in 1..=6 {
             step = step.next();
@@ -42,13 +42,13 @@ impl WaypointColor {
     }
 
     fn prev(self) -> Self {
-        match self{
+        match self {
             Self::Red => Self::Violet,
             Self::Orange => Self::Red,
             Self::Yellow => Self::Orange,
             Self::Green => Self::Yellow,
             Self::Blue => Self::Green,
-            Self::Violet => Self::Blue
+            Self::Violet => Self::Blue,
         }
     }
 }
@@ -70,20 +70,23 @@ impl Day for Day02 {
         let in_string = match input {
             DayInput::RunBoth { input_path } | DayInput::RunOne { input_path } => {
                 let mut file_string = String::new();
-                File::open(input_path).expect("Could not access file!").read_to_string(&mut file_string).expect("Could not read file!");
+                File::open(input_path)
+                    .expect("Could not access file!")
+                    .read_to_string(&mut file_string)
+                    .expect("Could not read file!");
                 file_string
-            },
-            DayInput::TestBoth { input_string } | DayInput::TestOne { input_string } | DayInput::TestTwo { input_string } => {
-                input_string
             }
+            DayInput::TestBoth { input_string }
+            | DayInput::TestOne { input_string }
+            | DayInput::TestTwo { input_string } => input_string,
         };
         let instructions = parse(in_string);
         if to_test.0 {
-            self.result_1 = Some(format!("{}",route_length(&instructions, is_test)));
+            self.result_1 = Some(format!("{}", route_length(&instructions, is_test)));
         }
         if to_test.1 {
             let instructions = rearrange(&instructions, is_test);
-            self.result_2 = Some(format!("{}",route_length(&instructions, is_test)))
+            self.result_2 = Some(format!("{}", route_length(&instructions, is_test)))
         }
     }
 
@@ -96,7 +99,7 @@ impl Day for Day02 {
     }
 }
 
-fn parse(raw:String) -> Vec<WaypointColor> {
+fn parse(raw: String) -> Vec<WaypointColor> {
     let mut retval = Vec::with_capacity(raw.len());
     for c in raw.chars() {
         use WaypointColor::*;
@@ -107,39 +110,49 @@ fn parse(raw:String) -> Vec<WaypointColor> {
             'g' => Green,
             'b' => Blue,
             'v' => Violet,
-            _ => continue
+            _ => continue,
         };
         retval.push(color);
     }
     retval
 }
 
-fn route_length(route:&Vec<WaypointColor>, verbose:bool) -> usize {
+fn route_length(route: &Vec<WaypointColor>, verbose: bool) -> usize {
     use WaypointColor::*;
     //The puzzle explicitly says that the robot starts at red.
     let mut current_wp = Red;
     let mut distance = 0;
-    if verbose {print!("{Red:?} ");}
+    if verbose {
+        print!("{Red:?} ");
+    }
     for step in route {
-        if verbose {print!("{step:?} ");}
+        if verbose {
+            print!("{step:?} ");
+        }
         distance += current_wp.distance(step);
         current_wp = *step;
     }
-    if verbose {println!("");}
+    if verbose {
+        println!("");
+    }
     return distance;
 }
 
-fn rearrange(route:&Vec<WaypointColor>,verbose:bool) -> Vec<WaypointColor> {
+fn rearrange(route: &Vec<WaypointColor>, verbose: bool) -> Vec<WaypointColor> {
     let mut retval = Vec::with_capacity(route.len());
     let mut current_color = WaypointColor::Red;
     for _ in 0..6 {
         let count = route.iter().filter(|c| c == &&current_color).count();
-        if verbose {println!("Found {count} instances of {current_color:?}");}
+        if verbose {
+            println!("Found {count} instances of {current_color:?}");
+        }
         for _ in 0..count {
             retval.push(current_color);
         }
         current_color = current_color.prev();
     }
-    if verbose {println!("Rearranged route: {retval:?}");}
+    if verbose {
+        println!("Rearranged route: {retval:?}");
+    }
     retval
 }

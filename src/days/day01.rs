@@ -1,7 +1,7 @@
 use crate::varia::{Day, DayInput};
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::prelude::*;
-use std::collections::HashMap;
 
 #[derive(Default, Debug)]
 pub(crate) struct Day01 {
@@ -14,21 +14,27 @@ impl Day for Day01 {
         match input {
             DayInput::RunOne { input_path } => {
                 let mut input = String::new();
-                File::open(input_path).expect("Input file not found!").read_to_string(&mut input).expect("Could not read input!");
+                File::open(input_path)
+                    .expect("Input file not found!")
+                    .read_to_string(&mut input)
+                    .expect("Could not read input!");
                 let lines = parse_input(input);
                 let star_one = star_one(&lines);
                 let result_one = star_one.into_iter().fold(1, |acc, x| acc * x.0);
                 self.result_1 = Some(format!("{result_one}"));
-            },
+            }
             DayInput::RunBoth { input_path } => {
                 let mut input = String::new();
-                File::open(input_path).expect("Input file not found!").read_to_string(&mut input).expect("Could not read input!");
+                File::open(input_path)
+                    .expect("Input file not found!")
+                    .read_to_string(&mut input)
+                    .expect("Could not read input!");
                 let lines = parse_input(input);
                 let result_one = star_one(&lines).into_iter().fold(1, |acc, x| acc * x.0);
-                let result_two = star_two(&lines).into_iter().fold(1,|acc, x| acc * x.0);
+                let result_two = star_two(&lines).into_iter().fold(1, |acc, x| acc * x.0);
                 self.result_1 = Some(format!("{result_one}"));
                 self.result_2 = Some(format!("{result_two}"));
-            },
+            }
             DayInput::TestOne { input_string } => {
                 let lines = parse_input(input_string);
                 println!("{lines:?}");
@@ -36,8 +42,8 @@ impl Day for Day01 {
                 println!("{star_one:?}");
                 let result_one = star_one.into_iter().fold(1, |acc, x| acc * x.0);
                 println!("Result: {result_one}");
-            },
-            _ => ()
+            }
+            _ => (),
         }
     }
 
@@ -50,37 +56,37 @@ impl Day for Day01 {
     }
 }
 
-fn parse_input(input:String) -> Vec<usize> {
+fn parse_input(input: String) -> Vec<usize> {
     let mut retval = Vec::with_capacity(2000);
     for line in input.lines() {
         if line.len() == 0 {
-            continue
+            continue;
         }
         retval.push(line.parse().expect("Not a number!"));
     }
     retval
 }
 
-fn star_one(parsed_input:&Vec<usize>) -> Vec<(usize,usize)> {
-    let mut counter = HashMap::<usize,usize>::new();
+fn star_one(parsed_input: &Vec<usize>) -> Vec<(usize, usize)> {
+    let mut counter = HashMap::<usize, usize>::new();
 
     for number in parsed_input {
         *counter.entry(*number).or_default() += 1;
     }
 
-    let mut top_3 = counter.into_iter().collect::<Vec<(usize,usize)>>();
-    top_3.sort_by(|l,r| r.1.cmp(&l.1));
+    let mut top_3 = counter.into_iter().collect::<Vec<(usize, usize)>>();
+    top_3.sort_by(|l, r| r.1.cmp(&l.1));
     top_3.into_iter().take(3).collect()
 }
 
-fn star_two(parsed_input:&Vec<usize>) -> Vec<(usize,usize)> {
-    let mut counter = HashMap::<usize,usize>::new();
+fn star_two(parsed_input: &Vec<usize>) -> Vec<(usize, usize)> {
+    let mut counter = HashMap::<usize, usize>::new();
 
     for number in parsed_input {
         *counter.entry(*number).or_default() += 1;
     }
 
-    let mut top_3 = counter.into_iter().collect::<Vec<(usize,usize)>>();
-    top_3.sort_by(|l,r| l.1.cmp(&r.1));
+    let mut top_3 = counter.into_iter().collect::<Vec<(usize, usize)>>();
+    top_3.sort_by(|l, r| l.1.cmp(&r.1));
     top_3.into_iter().take(3).collect()
 }
