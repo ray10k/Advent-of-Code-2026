@@ -76,7 +76,8 @@ impl Day for Day04 {
             self.result_1 = Some(format!("{}", minimal_instructions(&barcodes, is_test)));
         }
         if to_run.1 {
-            // To do later.
+            let mega_bc: Vec<_> = barcodes.iter().flatten().map(|c| *c).collect();
+            self.result_2 = Some(format! {"{}", minimal_instructions(&vec![mega_bc],is_test)});
         }
     }
 
