@@ -22,8 +22,8 @@ enum FancyButton {
 impl FancyButton {
     fn perform_op(&self, initial: u16) -> u16 {
         match self {
-            FancyButton::Digit(x) => (initial * 10) + *x as u16,
-            FancyButton::Multiply(x) => initial * (*x as u16),
+            FancyButton::Digit(x) => initial.saturating_mul(10).saturating_add(*x as u16),
+            FancyButton::Multiply(x) => initial.saturating_mul(*x as u16),
             FancyButton::Divide(x) => initial / (*x as u16),
             FancyButton::Swap(a, b) => {
                 let a = char::from_digit(*a as u32, 10).unwrap();
@@ -34,7 +34,12 @@ impl FancyButton {
             }
             FancyButton::Octal => {
                 let temp = format!("{initial:o}");
-                temp.parse::<u16>().unwrap()
+                let temp = temp.parse::<usize>().unwrap();
+                if temp > 9999 {
+                    10000
+                } else {
+                    (temp & 0xffff) as u16
+                }
             }
             FancyButton::Backspace => initial / 10,
         }
@@ -68,6 +73,9 @@ impl Day for Day05 {
         }
         if to_run.0 {
             self.result_1 = Some(format!("{}", three_deep(&buttons, is_test)))
+        }
+        if to_run.1 {
+            self.result_2 = Some(format!("{}", everything(&buttons, is_test)))
         }
     }
 
@@ -103,6 +111,33 @@ fn three_deep(input: &Vec<FancyButton>, verbose: bool) -> usize {
     let retval = buffer.into_iter().sum::<u16>() as usize;
 
     retval
+}
+
+fn everything(input: &Vec<FancyButton>, verbose: bool) -> usize {
+    let mut found: HashSet<u16> = HashSet::new();
+    let mut to_check = Vec::new();
+    to_check.push(0);
+
+    while let Some(current) = to_check.pop() {
+        if found.contains(&current) {
+            continue;
+        }
+        if verbose {
+            println!("Checking from {current}.")
+        }
+        found.insert(current);
+        for btn in input.iter() {
+            let sub_result = btn.perform_op(current);
+            if sub_result > 9999 {
+                continue;
+            }
+            to_check.push(sub_result);
+        }
+    }
+
+    let total = found.into_iter().map(|x| x as usize).sum();
+
+    total
 }
 
 fn read_buttons(input: String, verbose: bool) -> Vec<FancyButton> {
